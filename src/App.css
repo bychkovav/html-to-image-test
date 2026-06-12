@@ -209,6 +209,8 @@ body {
 .capture-btn:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 6px 32px #6366f177; }
 .capture-btn:active { transform: translateY(0); }
 .capture-btn--busy  { background: #374151; cursor: not-allowed; box-shadow: none; }
+.markdown-btn { right: 160px; background: #0ea5e9; box-shadow: 0 4px 24px #0ea5e955; }
+.markdown-btn:hover { background: #0284c7; box-shadow: 0 6px 32px #0ea5e977; }
 
 /* ── preview modal ── */
 .preview-overlay {
@@ -257,4 +259,17 @@ body {
   max-height: calc(90vh - 48px);
   display: block;
   object-fit: contain;
+}
+.markdown-modal { max-width: 800px; width: 90vw; }
+.markdown-output {
+  padding: 16px;
+  overflow: auto;
+  max-height: calc(90vh - 48px);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #e2e8f0;
+  background: #0f1117;
+  margin: 0;
 }

@@ -1,5 +1,6 @@
 import { useRef, useState, useCallback } from 'react'
 import { toJpeg } from 'html-to-image'
+import { convertHtmlToMarkdown } from 'dom-to-semantic-markdown'
 import './App.css'
 
 // --- fake data ---
@@ -193,12 +194,19 @@ export default function App() {
   const contentRef = useRef(null)
   const [capturing, setCapturing] = useState(false)
   const [preview, setPreview] = useState(null)
+  const [markdown, setMarkdown] = useState(null)
 
   const handleCapture = useCallback(async () => {
     if (!contentRef.current || capturing) return
     const b64 = await captureNode(contentRef.current, setCapturing)
     if (b64) setPreview('data:image/jpeg;base64,' + b64)
   }, [capturing])
+
+  const handleMarkdown = useCallback(() => {
+    if (!contentRef.current) return
+    const md = convertHtmlToMarkdown(contentRef.current.outerHTML)
+    setMarkdown(md)
+  }, [])
 
   return (
     <div className="app">
@@ -273,6 +281,14 @@ export default function App() {
         {capturing ? '⏳ Capturing…' : '📷 Screenshot'}
       </button>
 
+      <button
+        className="capture-btn markdown-btn"
+        onClick={handleMarkdown}
+        title="Convert visible content to semantic Markdown"
+      >
+        📄 To Markdown
+      </button>
+
       {preview && (
         <div className="preview-overlay" onClick={() => setPreview(null)}>
           <div className="preview-modal" onClick={(e) => e.stopPropagation()}>
@@ -281,6 +297,18 @@ export default function App() {
               <button className="preview-close" onClick={() => setPreview(null)}>✕</button>
             </div>
             <img src={preview} alt="screenshot" className="preview-img" />
+          </div>
+        </div>
+      )}
+
+      {markdown && (
+        <div className="preview-overlay" onClick={() => setMarkdown(null)}>
+          <div className="preview-modal markdown-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="preview-header">
+              <span>Semantic Markdown output</span>
+              <button className="preview-close" onClick={() => setMarkdown(null)}>✕</button>
+            </div>
+            <pre className="markdown-output">{markdown}</pre>
           </div>
         </div>
       )}
